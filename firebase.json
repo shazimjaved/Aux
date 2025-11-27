@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "source": ".",
+    "ignore": ["firebase-debug.log", "firebase-debug.*.log", "node_modules", ".next/cache"],
+    "frameworksBackend": {
+      "region": "us-central1",
+      "environmentVariables": {
+        "DISABLE_TELEMETRY": "1",
+        "OTEL_SDK_DISABLED": "true"
+      }
+    }
+  }
+}

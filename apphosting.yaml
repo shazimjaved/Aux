@@ -1,0 +1,29 @@
+# Settings to manage and configure a Firebase App Hosting backend.
+# https://firebase.google.com/docs/app-hosting/configure
+
+buildConfig:
+  runtime: nodejs20
+  buildCommand: npm run build
+  env:
+    - variable: NODE_ENV
+      value: production
+    - variable: DISABLE_TELEMETRY
+      value: "1"
+    - variable: OTEL_SDK_DISABLED
+      value: "true"
+
+runConfig:
+  # Start command for Next.js standalone mode
+  startCommand: node .next/standalone/server.js
+  # Increase this value if you'd like to automatically spin up
+  # more instances in response to increased traffic.
+  maxInstances: 1
+  minInstances: 0
+  concurrency: 80
+  env:
+    - variable: NODE_ENV
+      value: production
+    - variable: DISABLE_TELEMETRY
+      value: "1"
+    - variable: OTEL_SDK_DISABLED
+      value: "true"

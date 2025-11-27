@@ -1,0 +1,347 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user within the AUDEX application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL of the user's profile photo.",
+          "format": "uri"
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Indicates if the user's email address has been verified."
+        },
+        "monthlyListeners": {
+          "type": "number",
+          "description": "The artist's monthly listeners count (simulated)."
+        },
+        "followers": {
+          "type": "number",
+          "description": "The artist's follower count on AUDEX (simulated)."
+        },
+        "favoriteGenres": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "A list of the user's favorite music genres."
+        },
+        "followedArtists": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "A list of artist names the user follows."
+        },
+        "wishlistedAssets": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "A list of asset IDs the user has wishlisted."
+        },
+        "favoriteTrack": {
+            "type": "string",
+            "description": "The name of the user's most played track."
+        }
+      },
+      "required": [
+        "id",
+        "email"
+      ]
+    },
+    "AudexAsset": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AudexAsset",
+      "type": "object",
+      "description": "Represents a digital music collectible (AUDEX Asset).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AudexAsset entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the music asset."
+        },
+        "artist": {
+          "type": "string",
+          "description": "Artist of the music asset."
+        },
+        "genre": {
+          "type": "string",
+          "description": "Genre of the music asset."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the music asset."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the music asset's image.",
+          "format": "uri"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N AudexAsset) The user ID of the current asset owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The date and time when the music asset was created.",
+          "format": "date-time"
+        },
+        "plays": {
+            "type": "number",
+            "description": "Simulated play count for the track on ND Radio."
+        },
+        "trendingScore": {
+            "type": "number",
+            "description": "A simulated score indicating how much a track is trending."
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "artist",
+        "genre",
+        "ownerId"
+      ]
+    },
+    "Order": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Order",
+      "type": "object",
+      "description": "Represents a buy or sell order for an AUDEX Asset.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Order entity."
+        },
+        "assetId": {
+          "type": "string",
+          "description": "Reference to AudexAsset. (Relationship: AudexAsset 1:N Order) The ID of the asset being traded."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Order) The ID of the user placing the order."
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of order (e.g., 'buy', 'sell')."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price at which the order is placed."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Quantity of the asset being traded."
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the order (e.g., 'open', 'filled', 'cancelled')."
+        },
+        "orderDate": {
+          "type": "string",
+          "description": "The date and time when the order was placed.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "assetId",
+        "userId",
+        "type",
+        "price",
+        "quantity",
+        "status"
+      ]
+    },
+    "Transaction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Transaction",
+      "type": "object",
+      "description": "Represents a completed P2P trade in the exchange.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the transaction."
+        },
+        "assetId": {
+          "type": "string",
+          "description": "ID of the AudexAsset traded."
+        },
+        "assetTitle": {
+          "type": "string",
+          "description": "Title of the asset for easy display."
+        },
+        "sellerId": {
+          "type": "string",
+          "description": "User ID of the seller."
+        },
+        "buyerId": {
+          "type": "string",
+          "description": "User ID of the buyer."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Quantity of the asset traded."
+        },
+        "pricePerUnit": {
+          "type": "number",
+          "description": "Price per unit of the asset in VSD lite."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total amount of the transaction (quantity * pricePerUnit)."
+        },
+        "fee": {
+          "type": "number",
+          "description": "The 7% transaction fee collected by the platform."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The date and time the transaction was completed.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "assetId",
+        "sellerId",
+        "buyerId",
+        "quantity",
+        "pricePerUnit",
+        "totalAmount",
+        "fee",
+        "timestamp"
+      ]
+    },
+    "Ledger": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Ledger",
+      "type": "object",
+      "description": "A public record of a transaction for the ledger.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "item": {
+          "type": "string",
+          "description": "The asset traded."
+        },
+        "from": {
+          "type": "string",
+          "description": "The seller's identifier."
+        },
+        "to": {
+          "type": "string",
+          "description": "The buyer's identifier."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The total value of the transaction."
+        },
+        "fee": {
+          "type": "number",
+          "description": "The transaction fee."
+        }
+      },
+      "required": ["id", "item", "from", "to", "amount", "fee"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Uses path-based ownership for private user data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/audexAssets/{assetId}",
+        "definition": {
+          "entityName": "AudexAsset",
+          "schema": {
+            "$ref": "#/backend/entities/AudexAsset"
+          },
+          "description": "Stores AUDEX assets owned by a specific user. Enforces ownership via path and denormalized `ownerId`. Allows listing all assets for a user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user (owner)."
+            },
+            {
+              "name": "assetId",
+              "description": "The unique identifier for the AUDEX asset."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/audexAssets/{assetId}/orders/{orderId}",
+        "definition": {
+          "entityName": "Order",
+          "schema": {
+            "$ref": "#/backend/entities/Order"
+          },
+          "description": "Stores orders associated with a specific audex asset. Orders are accessible if the request user id matches the order user id. Allows listing all orders for a given audex asset.",
+          "params": [
+            {
+              "name": "assetId",
+              "description": "The unique identifier for the AudexAsset."
+            },
+            {
+              "name": "orderId",
+              "description": "The unique identifier for the order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/transactions/{transactionId}",
+        "definition": {
+          "entityName": "Transaction",
+          "schema": {
+            "$ref": "#/backend/entities/Transaction"
+          },
+          "description": "Stores all completed transactions for the public ledger. This collection is public-read.",
+          "params": [
+            {
+              "name": "transactionId",
+              "description": "The unique identifier for the transaction."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to ensure security, scalability, and ease of debugging, adhering to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters). Authorization Independence is achieved through denormalization. For instance, access to AudexAssets is controlled by the ownerId field within each AudexAsset document, eliminating the need for security rules to perform costly `get()` operations on parent documents. Structural Segregation is applied by storing user-owned data in hierarchical paths, such as `/users/{userId}/audexAssets/{assetId}`, simplifying security rules based on ownership. A top-level `/transactions` collection is added for the public ledger, making it easily queryable for all users. This supports the QAP principle as all documents in the `/transactions` collection can have public read access without complex rules. Explicit state modeling using a dedicated `status` field and a predictable schema, avoiding dynamic keys, ensure data clarity and predictability. For example, placing orders under audex assets allows us to query for the buy/sell orders of a specific asset effectively."
+  }
+}
